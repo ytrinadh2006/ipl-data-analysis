@@ -42,3 +42,42 @@ def save_fig(fig: plt.Figure, filename: str):
     fig.savefig(path, dpi=300, bbox_inches='tight')
     plt.close(fig)
     print(f"Saved graph: {path}")
+
+def plot_team_wins(matches_df: pd.DataFrame, filename: str = "team_wins.png"):
+    """Bar chart of total matches won by top IPL franchises."""
+    setup_style()
+    wins = matches_df['winner'].value_counts().head(10)
+    fig, ax = plt.subplots(figsize=(12, 6))
+    colors = [TEAM_COLORS.get(team, "#7f8c8d") for team in wins.index]
+    
+    bars = ax.barh(wins.index[::-1], wins.values[::-1], color=colors[::-1], edgecolor='black', alpha=0.85)
+    ax.set_title("Top 10 IPL Teams by Total Match Wins (2008 - 2024)", weight='bold', pad=15)
+    ax.set_xlabel("Number of Wins", weight='bold')
+    ax.set_ylabel("Franchise", weight='bold')
+    
+    for bar in bars:
+        width = bar.get_width()
+        ax.text(width + 1.5, bar.get_y() + bar.get_height()/2, f"{int(width)}", ha='left', va='center', weight='bold')
+        
+    save_fig(fig, filename)
+
+def plot_win_percentage(matches_df: pd.DataFrame, filename: str = "win_percentage.png"):
+    """Bar chart of win percentage among top teams."""
+    from .team_analysis import get_team_win_percentage
+    setup_style()
+    df = get_team_win_percentage(matches_df).head(10)
+    fig, ax = plt.subplots(figsize=(12, 6))
+    colors = [TEAM_COLORS.get(team, "#3498db") for team in df.index]
+    
+    bars = ax.bar(df.index, df['win_percentage'], color=colors, edgecolor='black', alpha=0.85)
+    ax.set_title("Win Percentage of Top IPL Franchises (Min. 50 Matches)", weight='bold', pad=15)
+    ax.set_ylabel("Win %", weight='bold')
+    ax.set_xticks(range(len(df)))
+    ax.set_xticklabels(df.index, rotation=35, ha='right')
+    ax.set_ylim(0, 70)
+    
+    for bar in bars:
+        height = bar.get_height()
+        ax.text(bar.get_x() + bar.get_width()/2, height + 1, f"{height:.1f}%", ha='center', va='bottom', weight='bold')
+        
+    save_fig(fig, filename)
