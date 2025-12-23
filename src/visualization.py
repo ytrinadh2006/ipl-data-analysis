@@ -119,3 +119,29 @@ def plot_top_bowlers(deliveries_df: pd.DataFrame, filename: str = "top_bowlers.p
         ax.text(bar.get_x() + bar.get_width()/2, h + 2, f"{int(h)}", ha='center', va='bottom', weight='bold')
         
     save_fig(fig, filename)
+
+def plot_batsman_efficiency(deliveries_df: pd.DataFrame, filename: str = "batsman_efficiency.png"):
+    """Scatter plot of batsman average vs strike rate."""
+    setup_style()
+    runs = deliveries_df.groupby('batter')['batsman_runs'].sum()
+    balls = deliveries_df[deliveries_df['extras_type'] != 'wides'].groupby('batter')['ball'].count()
+    dismissals = deliveries_df[deliveries_df['player_dismissed'].notna()].groupby('player_dismissed')['match_id'].count()
+    
+    df = pd.DataFrame({'runs': runs, 'balls': balls, 'dismissals': dismissals}).fillna(1)
+    df = df[df['runs'] >= 2000]
+    df['strike_rate'] = (df['runs'] / df['balls'] * 100).round(2)
+    df['average'] = (df['runs'] / df['dismissals']).round(2)
+    
+    fig, ax = plt.subplots(figsize=(11, 7))
+    scatter = ax.scatter(df['average'], df['strike_rate'], s=df['runs']/20, c=df['runs'], cmap='viridis', alpha=0.8, edgecolors='black')
+    cbar = plt.colorbar(scatter, ax=ax)
+    cbar.set_label('Total Career Runs', weight='bold')
+    
+    for batter in ['V Kohli', 'MS Dhoni', 'AB de Villiers', 'CH Gayle', 'DA Warner', 'RG Sharma', 'SK Raina', 'KL Rahul']:
+        if batter in df.index:
+            ax.annotate(batter, (df.loc[batter, 'average'] + 0.5, df.loc[batter, 'strike_rate'] + 0.5), weight='bold', fontsize=9)
+            
+    ax.set_title("Batsman Efficiency: Batting Average vs Strike Rate (Min. 2000 Runs)", weight='bold', pad=15)
+    ax.set_xlabel("Batting Average (Runs / Dismissal)", weight='bold')
+    ax.set_ylabel("Batting Strike Rate (Runs / 100 Balls)", weight='bold')
+    save_fig(fig, filename)
