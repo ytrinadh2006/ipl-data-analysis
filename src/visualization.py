@@ -81,3 +81,41 @@ def plot_win_percentage(matches_df: pd.DataFrame, filename: str = "win_percentag
         ax.text(bar.get_x() + bar.get_width()/2, height + 1, f"{height:.1f}%", ha='center', va='bottom', weight='bold')
         
     save_fig(fig, filename)
+
+def plot_top_batsmen(deliveries_df: pd.DataFrame, filename: str = "top_batsmen.png"):
+    """Bar chart of top all-time run scorers."""
+    from .batsman_analysis import get_top_run_scorers
+    setup_style()
+    df = get_top_run_scorers(deliveries_df, top_n=10)
+    fig, ax = plt.subplots(figsize=(12, 6))
+    
+    bars = ax.bar(df.index, df['runs'], color="#e67e22", edgecolor='black', alpha=0.85)
+    ax.set_title("Top 10 All-Time Run Scorers in IPL History (Orange Cap Legends)", weight='bold', pad=15)
+    ax.set_ylabel("Total Runs", weight='bold')
+    ax.set_xticks(range(len(df)))
+    ax.set_xticklabels(df.index, rotation=30, ha='right')
+    
+    for bar in bars:
+        h = bar.get_height()
+        ax.text(bar.get_x() + bar.get_width()/2, h + 80, f"{int(h)}", ha='center', va='bottom', weight='bold')
+        
+    save_fig(fig, filename)
+
+def plot_top_bowlers(deliveries_df: pd.DataFrame, filename: str = "top_bowlers.png"):
+    """Bar chart of top all-time wicket takers."""
+    from .bowler_analysis import get_top_wicket_takers
+    setup_style()
+    df = get_top_wicket_takers(deliveries_df, top_n=10)
+    fig, ax = plt.subplots(figsize=(12, 6))
+    
+    bars = ax.bar(df.index, df['wickets'], color="#8e44ad", edgecolor='black', alpha=0.85)
+    ax.set_title("Top 10 All-Time Wicket Takers in IPL History (Purple Cap Titans)", weight='bold', pad=15)
+    ax.set_ylabel("Total Wickets", weight='bold')
+    ax.set_xticks(range(len(df)))
+    ax.set_xticklabels(df.index, rotation=30, ha='right')
+    
+    for bar in bars:
+        h = bar.get_height()
+        ax.text(bar.get_x() + bar.get_width()/2, h + 2, f"{int(h)}", ha='center', va='bottom', weight='bold')
+        
+    save_fig(fig, filename)
