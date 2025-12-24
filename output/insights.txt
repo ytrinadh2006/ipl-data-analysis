@@ -1,0 +1,45 @@
+======================================================================
+          IPL HISTORICAL DATA ANALYSIS - STATISTICAL INSIGHTS
+======================================================================
+Total Matches Analyzed: 1,095
+Total Deliveries Recorded: 260,920
+Seasons Covered: 2007 - 2024 (16 Seasons)
+Total Runs Scored: 347,756
+Total Wickets Taken: 12,950
+----------------------------------------------------------------------
+TOP 5 TEAMS BY WIN PERCENTAGE:
+  * Mumbai Indians                 | Played: 261 | Won: 144 | Win Rate: 55.17%
+  * Chennai Super Kings            | Played: 238 | Won: 138 | Win Rate: 57.98%
+  * Kolkata Knight Riders          | Played: 251 | Won: 131 | Win Rate: 52.19%
+  * Royal Challengers Bengaluru    | Played: 255 | Won: 123 | Win Rate: 48.24%
+  * Sunrisers Hyderabad            | Played: 257 | Won: 117 | Win Rate: 45.53%
+----------------------------------------------------------------------
+ALL-TIME TOP 5 RUN SCORERS:
+  * V Kohli              | Runs:  8014 | SR: 132.05 | 4s: 708 | 6s: 273
+  * S Dhawan             | Runs:  6769 | SR: 127.09 | 4s: 768 | 6s: 153
+  * RG Sharma            | Runs:  6630 | SR: 131.11 | 4s: 599 | 6s: 281
+  * DA Warner            | Runs:  6567 | SR: 139.66 | 4s: 663 | 6s: 236
+  * SK Raina             | Runs:  5536 | SR: 136.83 | 4s: 506 | 6s: 204
+----------------------------------------------------------------------
+ALL-TIME TOP 5 WICKET TAKERS:
+  * YS Chahal            | Wickets: 205 | Economy:  7.84 | Avg: 22.45
+  * PP Chawla            | Wickets: 192 | Economy:  7.96 | Avg: 26.60
+  * DJ Bravo             | Wickets: 183 | Economy:  8.38 | Avg: 23.83
+  * B Kumar              | Wickets: 181 | Economy:  7.56 | Avg: 27.23
+  * SP Narine            | Wickets: 180 | Economy:  6.74 | Avg: 25.46
+----------------------------------------------------------------------
+TOSS & MATCH OUTCOME DYNAMICS:
+  * Toss Winner Match Win Rate: 50.83%
+  * Chasing Wins: 578 (53.72%)
+  * Defending Wins: 498 (46.28%)
+----------------------------------------------------------------------
+TOP RECORD INNINGS KNOCKS:
+  * CH Gayle             : 175 off 66 balls (SR: 265.15)
+  * BB McCullum          : 158 off 73 balls (SR: 216.44)
+  * Q de Kock            : 140 off 70 balls (SR: 200.0)
+----------------------------------------------------------------------
+TOP BOWLING SPELLS:
+  * AS Joseph            : 6 wickets for 12 runs
+  * Sohail Tanvir        : 6 wickets for 14 runs
+  * A Zampa              : 6 wickets for 19 runs
+======================================================================
