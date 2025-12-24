@@ -145,3 +145,50 @@ def plot_batsman_efficiency(deliveries_df: pd.DataFrame, filename: str = "batsma
     ax.set_xlabel("Batting Average (Runs / Dismissal)", weight='bold')
     ax.set_ylabel("Batting Strike Rate (Runs / 100 Balls)", weight='bold')
     save_fig(fig, filename)
+
+def plot_toss_impact(matches_df: pd.DataFrame, filename: str = "toss_impact.png"):
+    """Pie chart showing toss win vs match win conversion."""
+    from .toss_impact import get_toss_win_match_win_correlation
+    setup_style()
+    corr = get_toss_win_match_win_correlation(matches_df)
+    toss_win_match_win = corr['toss_and_match_wins']
+    toss_win_match_lose = corr['total_matches'] - toss_win_match_win
+    
+    fig, ax = plt.subplots(figsize=(8, 8))
+    labels = ['Toss Winner Won Match', 'Toss Winner Lost Match']
+    values = [toss_win_match_win, toss_win_match_lose]
+    colors = ['#2ecc71', '#e74c3c']
+    
+    wedges, texts, autotexts = ax.pie(values, labels=labels, autopct='%1.1f%%', startangle=140, colors=colors, explode=(0.04, 0), textprops={'weight': 'bold'})
+    ax.set_title("Impact of Winning Toss on Match Outcome in IPL", weight='bold', pad=15)
+    save_fig(fig, filename)
+
+def plot_venue_analysis(matches_df: pd.DataFrame, filename: str = "venue_analysis.png"):
+    """Bar chart comparing chasing vs defending advantages across grounds."""
+    from .venue_analysis import get_venue_chase_advantage
+    setup_style()
+    df = get_venue_chase_advantage(matches_df, min_matches=25).head(8)
+    fig, ax = plt.subplots(figsize=(12, 6))
+    
+    x = range(len(df))
+    width = 0.35
+    ax.bar([i - width/2 for i in x], df['chase_win_pct'], width=width, label='Chasing Wins %', color='#3498db', edgecolor='black')
+    ax.bar([i + width/2 for i in x], df['defend_win_pct'], width=width, label='Defending Wins %', color='#e67e22', edgecolor='black')
+    
+    ax.set_xticks(list(x))
+    ax.set_xticklabels([v.split(',')[0] for v in df['venue']], rotation=30, ha='right')
+    ax.set_title("Chasing vs Defending Win % across Major Stadiums", weight='bold', pad=15)
+    ax.set_ylabel("Win Percentage (%)", weight='bold')
+    ax.legend()
+    save_fig(fig, filename)
+
+def generate_all_plots(matches_df: pd.DataFrame, deliveries_df: pd.DataFrame):
+    """Generate full collection of analytical figures."""
+    plot_team_wins(matches_df)
+    plot_win_percentage(matches_df)
+    plot_top_batsmen(deliveries_df)
+    plot_top_bowlers(deliveries_df)
+    plot_batsman_efficiency(deliveries_df)
+    plot_toss_impact(matches_df)
+    plot_venue_analysis(matches_df)
+    print("All visualizations generated successfully.")
